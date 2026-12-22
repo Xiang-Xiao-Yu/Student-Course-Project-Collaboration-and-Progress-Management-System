@@ -1,12 +1,28 @@
-# 工程文档索引
+# 工程文档
 
-仓库保留与开发、测试和维护直接相关的文档。课程结项材料、个人工作报告、历史测试截图及 AI 协作记录在本地归档，不作为公开源码运行的依赖。
+[仓库首页](../README.md) · [需求规格说明书](需求规格说明书.md) · [工程与接口约定](P0-工程与契约约定.md) · [测试指引](../tests/README.md)
 
-| 文档 | 内容 |
-| --- | --- |
-| [需求规格说明书](需求规格说明书.md) | 当前正式需求基线 0.1.6，角色、业务规则、FR 和 AC；MVP 范围为 FR-01～FR-11 |
-| [P0 工程与契约约定](P0-工程与契约约定.md) | 目录、启动命令、环境配置、接口响应及数据库约定 |
-| [测试指引](../tests/README.md) | 日常检查、测试代码与桌面验证入口 |
-| [仓库首页](../README.md) | 下载、启动、常用操作和源码运行 |
+## 从源码运行
 
-业务源码位于 `apps/api`、`apps/desktop` 和 `packages/shared`，数据模型与迁移位于 `prisma`。正式功能变更仍需同步需求、实现和测试；本次文件整理不改变需求范围。
+在 Windows 11 上准备 Git、Node.js `>=24.18.0` 和 pnpm `11.21.0`。在仓库根目录执行以下命令。
+
+```powershell
+pnpm install --frozen-lockfile
+if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
+```
+
+首次配置时，在本地 `.env` 中设置随机的 `JWT_SECRET`，并核对数据库路径。保留已有配置，勿提交密钥或本地数据。
+
+```powershell
+pnpm db:generate
+pnpm db:migrate
+pnpm dev
+```
+
+如需演示数据，可在迁移后对独立的开发数据库运行 `pnpm db:seed`。
+
+## 代码目录
+
+- `apps/desktop` 包含 Electron 客户端和 React 页面。
+- `apps/api` 提供 NestJS 接口，`packages/shared` 定义前后端共享类型。
+- `prisma` 保存 SQLite 数据模型和迁移，`scripts` 包含构建与打包脚本。

@@ -1,68 +1,11 @@
 # 学生课程项目协作与进度管理系统
 
-供课程小组安排分工、跟进进度的 Windows 桌面应用。组长把课程要求拆成任务，组员处理任务并提交审核，团队用会议、阶段验收、图表和 CSV 留下可复查的过程记录。
+**工程项目管理课程大作业 · 已结项**
 
-## 下载与使用
+课程小组可以把需求和组会行动项拆成任务，通过看板跟踪分工与进度，按阶段验收成果并导出报告。
 
-从 [v0.1.11 Release](https://github.com/Xiang-Xiao-Yu/Student-Course-Project-Collaboration-and-Progress-Management-System/releases/tag/v0.1.11) 下载 **SCPC-Windows-Portable-v0.1.11.zip**，在 Windows 11 上完整解压到可写目录，双击 `Start.cmd`。包内已含运行环境，无需另装 Node.js 或数据库；不要只复制或启动内部的 `client/SCPC.exe`。
+**[下载 Windows 便携版 v0.1.11](https://github.com/Xiang-Xiao-Yu/Student-Course-Project-Collaboration-and-Progress-Management-System/releases/download/v0.1.11/SCPC-Windows-Portable-v0.1.11.zip)** · [版本说明](https://github.com/Xiang-Xiao-Yu/Student-Course-Project-Collaboration-and-Progress-Management-System/releases/tag/v0.1.11) · [工程文档](docs/README.md)
 
-首次为管理员 `admin` 设置 8～128 位密码，输入时不显示密码。普通用户也可以从登录页注册账号，再创建自己的项目。后续启动沿用原账号与数据。
+在 Windows 11 上完整解压到可写目录，双击 `Start.cmd` 即可运行。数据保存在本地。
 
-账号、项目和头像保存在解压目录的 `data` 下。退出应用后，复制完整目录即可搬迁。迁入旧版数据时，先保留旧目录，在新版本首次启动前复制完整 `data`；若两处都已有数据，保留两套目录核对，避免覆盖。不同电脑独立运行时各自保存数据，项目不会自动同步。
-
-## 建立小组项目
-
-1. 在「项目中心」填写名称并创建项目，创建者成为该项目的组长。
-2. 请队友先在同一套应用里注册，再到「成员管理」输入注册用户名，邀请为成员或观察者。
-3. 更换组长时，由现任组长选择接任成员并确认移交。原组长随后作为普通成员参与。
-
-组长、成员和观察者的权限取决于当前项目；一个人在不同项目可以承担不同角色。
-
-## 从需求做到验收
-
-以图书借阅项目中的“按书名查书”为例，先写清怎样判断查询功能可用，再安排分工。
-
-| 步骤       | 在哪里操作         | 怎么做                                                                       |
-| ---------- | ------------------ | ---------------------------------------------------------------------------- |
-| 写需求     | 需求管理           | 创建“按书名查书”，写明“输入已有图书的完整书名，结果中能找到这本书”等验收标准 |
-| 分任务     | 任务看板           | 拆成实现查询、测试查询结果等任务，关联需求，分配负责人和截止日期             |
-| 执行与审核 | 我的任务、任务看板 | 组员更新状态，完成后填写说明并提交；组长审核通过或填写退回原因               |
-| 安排下一轮 | 迭代计划           | 设置目标和日期，安排任务，查看完成、阻塞和逾期情况                           |
-| 跟进组会   | 会议纪要           | 记录决定，给行动项设置负责人和期限，按需转为任务                             |
-| 验收成果   | 阶段验收           | 按标准记录结果；未通过时写明原因、创建整改任务，完成后再次验收               |
-| 准备汇报   | 统计与导出         | 查看图表；组长或管理员导出任务 CSV 和项目进度报告                            |
-
-看板每列每页最多显示 50 条，列标题表示完整数量，筛选和导出覆盖全部匹配结果。找不到任务时，先核对项目、筛选条件和页码；只能查看而不能编辑时，到成员管理核对角色。
-
-## 从源码运行
-
-需要 Node.js `>=24.18.0`、pnpm `11.21.0` 和 Git。项目使用 React、TypeScript、Electron、NestJS、Prisma、SQLite 和 ECharts。
-
-```powershell
-pnpm install --frozen-lockfile
-if (-not (Test-Path -LiteralPath .env)) { Copy-Item .env.example .env }
-# 在本地 .env 中设置随机 JWT_SECRET，并核对其他配置
-pnpm db:generate
-pnpm db:migrate
-pnpm dev
-```
-
-首次配置时复制环境示例；已有 `.env` 时保留原配置。`pnpm db:seed` 仅在需要开发演示数据时执行。真实配置、数据库和用户数据不提交到仓库。
-
-| 检查       | 命令             |
-| ---------- | ---------------- |
-| 自动测试   | `pnpm test`      |
-| 类型检查   | `pnpm typecheck` |
-| 规范与格式 | `pnpm lint`      |
-| 生产构建   | `pnpm build`     |
-
-源码按 `apps/api`、`apps/desktop`、`packages/shared` 组织；`prisma` 保存模型与迁移，`scripts` 保存构建和打包入口，`tests` 保存跨模块检查代码。业务回归为 API 256、桌面 238、共享契约 6 项，共 500 项。此前另外 4 项 AI 日志格式测试不属于业务功能，随流程资料退出公开检查。
-
-## 工程资料与反馈
-
-- [需求规格说明书](docs/需求规格说明书.md)：当前基线 0.1.6，MVP 覆盖 FR-01～FR-11、AC-01～AC-11；FR-12～FR-15 保持后续范围。
-- [工程与接口约定](docs/P0-工程与契约约定.md)：目录、命令、配置、统一响应及数据约定。
-- [测试指引](tests/README.md)：日常检查和可选桌面、容量验证入口。
-- [GitHub Issues](https://github.com/Xiang-Xiao-Yu/Student-Course-Project-Collaboration-and-Progress-Management-System/issues)：反馈问题。
-
-仓库保留源码和必要工程文件。课程结项材料、个人报告、历史截图与日志另行在本地保存，安装和运行包通过 Release 分发。
+Electron · React · TypeScript · NestJS · Prisma · SQLite · ECharts
